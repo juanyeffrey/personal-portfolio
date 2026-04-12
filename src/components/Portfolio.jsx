@@ -60,6 +60,34 @@ const skills = {
 const projects = [
   {
     id: 1,
+    title: "Error-Aware Process Supervision for Arithmetic GRPO",
+    tagline: "Adaptive reward scheduling with error-aware process supervision for reinforcement learning in LLM reasoning",
+    category: "Reinforcement Learning",
+    technologies: ["Python", "PyTorch", "GRPO", "Transformers", "NLP"],
+    image: <FaBrain size={48} className="text-indigo-600" />,
+    problemStatement: "Standard reward signals in Group Relative Policy Optimization (GRPO) treat all errors identically, failing to distinguish between independent errors (incorrect arithmetic computation) and propagated errors (correct arithmetic applied to wrong inherited values from prior steps). This limits the quality of learning signals during process-level supervision of multi-step reasoning.",
+    dataCollection: "Procedurally generated synthetic arithmetic expressions across three training phases: 100,000 pre-training examples (max depth 4, number range 1–20), 20,000 supervised fine-tuning examples, and 2,000 GRPO training samples with 500 held-out evaluation samples (100 per depth level up to depth 5).",
+    methodology: "Built an ExpressionStateTracker that parses model reasoning into individual computational steps and tracks dual expression states to identify error sources. Decomposed rewards into four components: format correctness, process validity, consistency, and outcome accuracy. Implemented adaptive reward weight scheduling across training phases and compared four training conditions: outcome-only rewards, naïve process supervision, error-aware supervision with dual-state tracking, and scheduled supervision with curriculum-based weight transitions.",
+    results: "Error-aware training achieved 83.6% overall accuracy versus 83.0% for baseline outcome-only. At depth 4, error-aware reached 83% versus 78% for baselines, and at depth 5, improved to 45% versus 42%. Most notably, achieved an 80% reduction in propagated errors (from 5 to 1 instance), validating that partial-credit signals function as designed. Out-of-distribution testing revealed all conditions collapsed to ~2% accuracy on unseen number ranges, exposing a BPE tokenizer limitation.",
+    insights: "Discovered that the dominant error mode was structural rather than computational — models applied correct arithmetic but evaluated expression trees in the wrong order, revealing order-of-operations reasoning as a critical bottleneck. Distinguishing between independent and propagated errors yielded more informative training signals than outcome-only rewards. Tokenizer design proved to be the fundamental constraint on numerical generalization, independent of reward function sophistication. Process-level supervision through reasoning step parsing and expression state tracking remained computationally tractable for structured domains. Ceiling effects from a strong SFT baseline suggest error-aware supervision would show larger gains with weaker starting models.",
+    link: "https://github.com/juanyeffrey/Error_Aware_LLM_Reasoning_GRPO"
+  },
+  {
+    id: 2,
+    title: "Clinical Trial Cell Count Analysis Dashboard",
+    tagline: "Interactive platform for analyzing immune cell populations in clinical trials",
+    category: "Healthcare Data Analytics",
+    technologies: ["Python", "Streamlit", "SQLite", "Statistical Analysis", "Data Visualization"],
+    image: <MdHealthAndSafety size={48} className="text-teal-600" />,
+    problemStatement: "Clinical trial researchers need efficient tools to analyze immune cell populations across different patient groups and treatment conditions. Traditional analysis methods are time-consuming and require extensive manual data manipulation, creating bottlenecks in research workflows and limiting real-time exploratory analysis capabilities.",
+    dataCollection: "Built a normalized relational database schema with four interconnected tables: projects, subjects, samples, and cell_counts. The schema eliminates data duplication by storing subject metadata once, providing data integrity through a single source of truth while maintaining query performance via indexed foreign keys. This design scales efficiently for hundreds of projects and thousands of samples.",
+    methodology: "Developed a modular Python architecture separating database operations, statistical analysis, and visualization into independent modules. Implemented automated relative frequency calculations for cell populations, integrated multiple statistical testing methods, and created an interactive Streamlit dashboard for real-time data exploration. The system processes raw cell count data, performs baseline subset analysis, and generates comprehensive outputs automatically.",
+    results: "Successfully deployed an interactive web dashboard enabling researchers to filter by project, treatment group, timepoint, and cell population in real-time. The system provides instant statistical comparisons between groups with multiple test options, dynamic visualization of cell count distributions, and exportable analysis results. The normalized database design achieved significant storage efficiency while maintaining fast query performance across large datasets.",
+    insights: "Modular design enables testing of components in isolation and easy modification without side effects. The normalized database schema proves superior to denormalized approaches by eliminating redundancy and maintaining data integrity. Interactive visualization combined with real-time statistical testing significantly accelerates the exploratory analysis phase of clinical research, allowing researchers to quickly identify significant patterns and generate hypotheses for further investigation.",
+    link: "https://github.com/juanyeffrey/Clinical-Trial-Cell-Count-Analysis-Dashboard"
+  },
+  {
+    id: 3,
     title: "HardGNN: Hard Negative Sampling for Graph-Based Recommendation",
     tagline: "Enhancing sequential recommendation systems by integrating hard negative sampling into a Graph Neural Network architecture.",
     category: "Graph Neural Network Recommender Systems",
@@ -73,7 +101,7 @@ const projects = [
     link: "https://github.com/juanyeffrey/HardGNN"
   },
   {
-    id: 2,
+    id: 4,
     title: "LLM Bias Mitigation in Clinical Reasoning",
     tagline: "Assessing how age and gender affect LLM accuracy in clinical reasoning",
     category: "Natural Language Processing",
@@ -87,7 +115,7 @@ const projects = [
     link: "https://github.com/juanyeffrey/MDPlus_Datathon/tree/main"
   },
   {
-    id: 3,
+    id: 5,
     title: "Ensemble-Based Airbnb Price Prediction",
     tagline: "ML-powered dynamic pricing for the sharing economy",
     category: "Machine Learning",
@@ -101,7 +129,7 @@ const projects = [
     link: "https://github.com/juanyeffrey/Airbnb-Price-Prediction/tree/main"
   },
   {
-    id: 4,
+    id: 6,
     title: "Demographic Disparities in Diabetes Care Analytics",
     tagline: "Identified factors affecting diabetic patient outcomes to improve equitable care.",
     category: "Healthcare Analytics",
