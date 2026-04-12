@@ -303,11 +303,11 @@ const research = [
 
 const education = {
   degree: "Combined BS/MS in Statistics and Data Science",
-  major: "Undergrad degree in Data Science and Biological Sciences",
+  major: "BS in Data Science and Biological Sciences",
   university: "Northwestern University",
   location: "Evanston, IL",
   graduationDate: " June 2026",
-  gpa: "3.98/4.0",
+  gpa: "3.93/4.0",
   relevantCoursework: [
     "STAT 303-1,2,3: Data Science with Python",
     "STAT 304: Data Structures & Algorithms for Data Science",
