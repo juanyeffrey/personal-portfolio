@@ -147,69 +147,100 @@ const projects = [
 const experiences = [
   {
     company: "CME Group",
-    role: "Data Science Intern",
+    role: "Year Round Data Science Intern",
     duration: "June 2024 – Present",
     location: "Chicago, IL",
-    description: "Automated data retrieval for key financial and marketing databases. Designed and deployed full-lifecycle MLOps solution on Vertex AI and developed deep learning models for treasury note futures prediction",
+    description: "Engineering end-to-end ML systems across CME's institutional product suite — spanning graph-based recommendation, deep learning time-series forecasting, and agentic data retrieval on Google Cloud.",
     achievements: [
-      "Boosted data retrieval efficiency by 99% by implementing Agentic AI (NL2SQL) system for key databases",
-      "Led the full-lifecycle MLOps deployment for Product Market Qualified Leads (PMQL) prediction on Vertex AI",
-      "Developed and validated deep learning models for 10-year treasury note futures, leveraging Commitment of Traders data", 
-      "Enabled $360K in annual revenue by creating a scalable BigQuery SQL code repository for CME API customers"
+      "Built a full life-cycle ML pipeline on Vertex AI for a self-supervised GNN recommendation system that forecasts institutional trading behavior from trading activity and digital engagement signals, directly driving $254K in revenue through strategic sales positioning",
+      "Led the end-to-end MLOps deployment of a Product Market Qualified Leads (PMQL) prediction model on Vertex AI, including feature pipelines, model registry, monitoring, and integration with downstream sales workflows",
+      "Developed deep learning time-series models (LSTM/Transformer variants) to forecast weekly returns of 10Y Treasury Note futures, leveraging large-scale financial datasets including Commitment of Traders (COT) positioning data, powering CBOT dashboards sold across CME derivatives and equity products",
+      "Architected an Agentic NL2SQL system on Google's Gemini foundational model with schema-aware retrieval and query validation, enabling natural language data access across multiple CME databases and cutting analyst development time by 99%",
+      "Authored a reusable BigQuery code repository computing TWAP/VWAP execution benchmarks for institutional clients, generating $360K in ARR through improved tooling for targeted trading strategies"
     ],
-    technologies: ["Python", "TensorFlow", "GCP", "BigQuery", "Docker", "Kubernetes"],
+    technologies: ["Python", "TensorFlow", "PyTorch", "GCP", "Vertex AI", "BigQuery", "Gemini", "GNN"],
     logo: `${import.meta.env.BASE_URL}images/cme-logo.png`,
     link: "https://www.cmegroup.com/"
   },
   {
-    company: "Northwestern University",
-    role: "Teaching Assistant, Stats 303 Data Science",
-    duration: "Sept 2024 – Present",
+    company: "Reliable and Efficient AI Lab, Northwestern University",
+    role: "Graduate Research Assistant",
+    duration: "May 2025 – Present",
     location: "Evanston, IL",
-    description: "Mentored 80+ students in ML fundamentals and Python skills. Guided student projects on social impact topics, demonstrating exceptional ability to explain complex concepts clearly.",
+    description: "Researching reinforcement learning on LLMs and multi-modal graph-based frameworks for clinical coding and drug discovery, with a focus on reliability and efficiency of learned reasoning.",
     achievements: [
-      "Mentored 80+ students in machine learning fundamentals and statistical programming",
-      "Designed and graded assignments covering supervised learning algorithms and data preprocessing",
-      "Led weekly review sessions teaching Python, pandas, scikit-learn implementation",
-      "Guided 5 student teams on ML projects in real estate pricing and order fulfillment",
+      "Building a hierarchical reinforcement learning (HRL) agent on a fine-tuned Deepseek R1 backbone, combining a dual-policy architecture with a multi-component reward system (format, process, consistency, outcome) to optimize ICD-10 code generation and reasoning traces",
+      "Designing a multi-modal framework that fuses LLM embeddings of SMILES strings with Graph Neural Network representations of molecular graphs to rank novel compounds for prioritization in early-stage drug discovery"
     ],
-    technologies: ["Python", "Jupyter", "Scikit-learn", "Pandas", "Numpy", "Matplotlib", "Seaborn"],
+    technologies: ["Python", "PyTorch", "LLMs", "Reinforcement Learning", "GNN", "Hugging Face"],
     logo: `${import.meta.env.BASE_URL}images/NU-logo.png`,
     link: "https://www.northwestern.edu/"
+  },
+  {
+    company: "Northwestern University",
+    role: "Teaching Assistant, STAT 303 Data Science",
+    duration: "Sept 2024 – Present",
+    location: "Evanston, IL",
+    description: "Teaching assistant for Northwestern's core data science sequence, supporting students in statistical programming, machine learning fundamentals, and end-to-end project work.",
+    achievements: [
+      "Mentored 80+ students across the Data Science with Python sequence in statistical programming, supervised learning, and model evaluation",
+      "Designed and graded programming assignments and exams covering regression, classification, regularization, tree-based methods, and data preprocessing workflows",
+      "Led weekly review sessions teaching hands-on pandas, scikit-learn, and matplotlib patterns for applied ML pipelines",
+      "Advised 5 student teams on capstone ML projects spanning real estate pricing, order fulfillment optimization, and exploratory data analysis"
+    ],
+    technologies: ["Python", "Jupyter", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+    logo: `${import.meta.env.BASE_URL}images/NU-logo.png`,
+    link: "https://www.northwestern.edu/"
+  },
+  {
+    company: "Royal Liverpool University Hospital",
+    role: "Machine Learning Engineer",
+    duration: "March 2025 – June 2025",
+    location: "Remote",
+    description: "Built computational pathology pipelines for ophthalmic lesion classification, developing a dynamic patch-extraction system and benchmarking deep CNN architectures on multi-stain whole-slide imagery.",
+    achievements: [
+      "Developed a dynamic patching algorithm using a contour-based sliding window that maximizes tissue coverage while minimizing overlap, generating 150K+ high-quality patches from whole-slide images across 3 stain modalities",
+      "Benchmarked deep CNN architectures (ResNet, EfficientNet, ConvNeXt) on per-stain and multi-modal fusion pipelines for Conjunctival Melanocytic Intraepithelial Lesion (CMIL) classification",
+      "Achieved 87.5% AUC and 84.2% F1-score on the CMIL classification task, validating the multi-modal fusion approach against single-stain baselines",
+      "Built reproducible training and evaluation infrastructure including stratified cross-validation and stain-aware data augmentation"
+    ],
+    technologies: ["Python", "PyTorch", "CNN", "Medical Imaging", "OpenCV", "Deep Learning"],
+    logo: `${import.meta.env.BASE_URL}images/liverpool-logo.png`,
+    link: "https://www.liverpoolft.nhs.uk/"
+  },
+  {
+    company: "Harvard Medical School, Significance Lab",
+    role: "Research Assistant",
+    duration: "Dec 2022 – June 2025",
+    location: "Boston, MA",
+    description: "Developed predictive and clustering models on MIMIC-IV and clinical informatics datasets, translating clinical questions into rigorous ML pipelines in collaboration with MGH physicians.",
+    achievements: [
+      "Fine-tuned 144 supervised learning models on the MIMIC-IV dataset using Azure ML, optimizing each via cross-validation and Bayesian hyperparameter search, with SHAP-based feature attribution for interpretable ER resource allocation",
+      "Conducted a retrospective cohort study on Shock Index trajectories, identifying 5 latent patient phenotypes via unsupervised clustering with model selection guided by the Bayesian Information Criterion and validated using ANOVA and chi-squared tests",
+      "Developed ensemble methods for healthcare prediction tasks on EHR data, collaborating directly with MGH physicians to translate clinical questions and workflow constraints into well-posed ML problems",
+      "Led a team of undergraduates on a web-based usability analysis of Clinical Informatics fellowship program pages using the Screaming Frog web-scraping API, co-developing a structured data extraction template with MGH physicians",
+      "Co-authored peer-reviewed publications in medical and AI venues and presented findings at 4 conferences through poster and oral sessions"
+    ],
+    technologies: ["Python", "Azure ML", "Scikit-learn", "SHAP", "Clustering", "Statistical Analysis"],
+    logo: `${import.meta.env.BASE_URL}images/harvard-logo.png`,
+    link: "https://significancelab.org/"
   },
   {
     company: "Learngle",
     role: "Founding Engineer",
     duration: "Feb 2023 – Mar 2024",
     location: "Remote",
-    description: "Built a clinical informatics learning platform integrated with MGH/Harvard curriculum. Developed AI-powered educational tools serving medical students, residents, and physicians.",
+    description: "Co-founded an AI-powered clinical informatics learning platform integrated with MGH/Harvard curriculum, building RAG-based content generation and adaptive learning for medical students and residents.",
     achievements: [
-      "Co-founded educational technology startup serving 500+ users",
-      "Developed RAG based clinical case generation using GPT-4 and exam questions documents",
-      "Built adaptive learning algorithms personalizing content for individual student progress",
-      "Integrated platform with Harvard Medical School curriculum reaching 200+ residents",
-      "Secured partnership with Massachusetts General Hospital for clinical content validation"
+      "Co-founded the educational technology startup and grew the platform to serve 500+ users across medical students, residents, and physicians",
+      "Built a Retrieval-Augmented Generation (RAG) pipeline on the OpenAI API that generates adaptive AI/ML education content and clinical case questions grounded in curated exam document stores",
+      "Designed a SuperMemo 2 based adaptive learning algorithm, backed by MongoDB, to personalize content presentation and spaced repetition to each learner's progress",
+      "Integrated the platform with Harvard Medical School curriculum, reaching 200+ residents, and secured a content-validation partnership with Massachusetts General Hospital",
+      "Achieved 100% success rate across 43 paid users and $10K in revenue during the 2023 exam cycles"
     ],
     technologies: ["React", "Node.js", "Python", "OpenAI API", "RAG", "MongoDB"],
     logo: `${import.meta.env.BASE_URL}images/learngle-logo.png`,
     link: "https://learngle.com/"
-  },
-  {
-    company: "Harvard Medical School, Significance Lab",
-    role: "Research Assistant",
-    duration: "Dec 2022 – Present",
-    location: "Boston, MA",
-    description: "Created predictive models and cluster analyses using clinical data from MIMIC-IV. Developed novel ensemble methods for healthcare prediction with rigorous methodological approach.",
-    achievements: [
-      "Developed machine learning models for emergency department resource allocation",
-      "Created clustering algorithms identifying latent patient phenotypes from EHR data",
-      "Collaborated with physicians to translate clinical needs into ML solutions",
-      "Published peer-reviewed papers in top-tier medical and AI conferences",
-      "Presented research findings at 4 conferences through poster and oral presentations"
-    ],
-    technologies: ["Python", "Scikit-learn", "Supervised Learning", "Unsupervised Learning", "Clustering", "Statistical Analysis"],
-    logo: `${import.meta.env.BASE_URL}images/harvard-logo.png`,
-    link: "https://significancelab.org/"
   }
 ];
 
