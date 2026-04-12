@@ -215,6 +215,15 @@ const experiences = [
 
 const research = [
   {
+    title: "Quality and usability evaluation of United States clinical informatics fellowship websites",
+    authors: "You J.G., Yuan J., Gupta G., Mitragotri S., Shannon K., Hassan A., Goff A., He S., Kim E.",
+    venue: "Applied Clinical Informatics (In Press, Preprint)",
+    date: "2026",
+    Description: "Evaluated the usability of 42 US-based clinical informatics fellowship program websites listed on the AMIA website using web-crawler based analysis tools across five dimensions: accessibility, marketing, content quality, technology, and general usability. Established baseline metrics to inform improvements in CI fellowship visibility among prospective applicants, with marketing scoring lowest (mean 5.75) and technology scoring highest (mean 8.44).",
+    contributions: "Led the web scraping pipeline to collect usability data from all 42 CI fellowship program websites and performed the statistical analysis evaluating performance across the five dimensions.",
+    link: "#"
+  },
+  {
     title: "Development and validation of a machine learning framework for improved resource allocation in the emergency department",
     authors: "El Ariss A.B., Kijpaisalratana N., Ahmed S., Yuan J., Coleska A., Marshall A., Luo A.D., He S.",
     venue: "American Journal of Emergency Medicine",
