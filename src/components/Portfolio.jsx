@@ -754,21 +754,25 @@ export default function Portfolio() {
           <div>
             <h3 className="text-2xl font-bold text-gray-700 mb-4">Areas of Interest</h3>
             <div className="space-y-4">
+              <div className="p-4 bg-indigo-50 rounded-lg">
+                <h4 className="font-semibold text-indigo-800 mb-2">LLM Research & Reasoning</h4>
+                <p className="text-sm text-indigo-700">Exploring how large language models learn to reason, and the training techniques that help them think more carefully and reliably.</p>
+              </div>
+              <div className="p-4 bg-rose-50 rounded-lg">
+                <h4 className="font-semibold text-rose-800 mb-2">AI Safety & Alignment</h4>
+                <p className="text-sm text-rose-700">Building AI systems that stay robust, trustworthy, and aligned with human intent as they become more capable.</p>
+              </div>
               <div className="p-4 bg-teal-50 rounded-lg">
                 <h4 className="font-semibold text-teal-800 mb-2">Healthcare AI & Clinical Informatics</h4>
-                <p className="text-sm text-teal-700">Developing ethical AI solutions for medical applications, bias mitigation, and clinical decision support.</p>
+                <p className="text-sm text-teal-700">Applying machine learning to medical data and clinical workflows to support better, more equitable care.</p>
+              </div>
+              <div className="p-4 bg-sky-50 rounded-lg">
+                <h4 className="font-semibold text-sky-800 mb-2">Financial ML & Graph Learning</h4>
+                <p className="text-sm text-sky-700">Modeling markets, trading behavior, and complex relationships in financial and interaction data.</p>
               </div>
               <div className="p-4 bg-blue-50 rounded-lg">
-                <h4 className="font-semibold text-blue-800 mb-2">Machine Learning Engineering</h4>
-                <p className="text-sm text-blue-700">Production ML systems, MLOps, model deployment, and scalable data pipelines.</p>
-              </div>
-              <div className="p-4 bg-purple-50 rounded-lg">
-                <h4 className="font-semibold text-purple-800 mb-2">Research & Development</h4>
-                <p className="text-sm text-purple-700">Novel ML algorithms, statistical methods, and interdisciplinary research collaborations.</p>
-              </div>
-              <div className="p-4 bg-green-50 rounded-lg">
-                <h4 className="font-semibold text-green-800 mb-2">Educational Technology</h4>
-                <p className="text-sm text-green-700">AI-powered learning platforms, personalized education, and knowledge accessibility.</p>
+                <h4 className="font-semibold text-blue-800 mb-2">ML Engineering & Applied Systems</h4>
+                <p className="text-sm text-blue-700">Turning research ideas into reliable production systems and tools that people actually use.</p>
               </div>
             </div>
           </div>
