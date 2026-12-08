@@ -1,3 +1,3 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind is loaded from the CDN script in index.html.
+   Compiling it here as well (Tailwind v4 via PostCSS) produced conflicting
+   rules that overrode responsive classes like lg:grid-cols-3. */

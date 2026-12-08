@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { SiPython, SiTensorflow, SiPytorch, SiScikitlearn, SiPandas, SiMysql, SiDocker, SiKubernetes, SiGithub, SiLinkedin, SiOrcid, SiMaildotcom, SiR, SiJavascript, SiNumpy, SiGooglecloud, SiMongodb, SiApachespark, SiHuggingface } from "react-icons/si";
-import { FaAws, FaFileDownload, FaGraduationCap, FaEnvelope, FaCalendarAlt, FaBrain, FaHome, FaChartLine } from "react-icons/fa";
+import { SiPython, SiTensorflow, SiPytorch, SiScikitlearn, SiPandas, SiMysql, SiDocker, SiKubernetes, SiGithub, SiLinkedin, SiOrcid, SiMaildotcom, SiR, SiJavascript, SiNumpy, SiGooglecloud, SiMongodb, SiApachespark, SiHuggingface, SiGit } from "react-icons/si";
+import { FaAws, FaJava, FaMicrosoft, FaFileDownload, FaGraduationCap, FaEnvelope, FaCalendarAlt, FaBrain, FaHome, FaChartLine } from "react-icons/fa";
 import { TbBrandOpenai } from "react-icons/tb";
 import { MdHealthAndSafety, MdRecommend } from "react-icons/md";
 
@@ -20,49 +20,71 @@ const sectionGradients = {
 const innerContent = "bg-white rounded-xl p-4";
 
 const skills = {
-  "Programming Languages": [
-    { icon: <SiPython size={32} color="#3776AB" />, name: "Python" },
-    { icon: <SiR size={32} color="#276DC3" />, name: "R" },
-    { icon: <SiMysql size={32} color="#00758F" />, name: "SQL" },
-    { icon: <SiJavascript size={32} color="#F7DF1E" />, name: "JavaScript" }
+  "Languages": [
+    { icon: <SiPython color="#3776AB" />, name: "Python" },
+    { icon: <SiR color="#276DC3" />, name: "R" },
+    { icon: <SiMysql color="#00758F" />, name: "SQL" },
+    { icon: <SiJavascript color="#F7DF1E" />, name: "JavaScript" },
+    { icon: <FaJava color="#E76F00" />, name: "Java" },
+    { icon: <SiGit color="#F05032" />, name: "Git" }
   ],
-  "ML Frameworks & Libraries": [
-    { icon: <SiTensorflow size={32} color="#FF6F00" />, name: "TensorFlow" },
-    { icon: <SiPytorch size={32} color="#EE4C2C" />, name: "PyTorch" },
-    { icon: <SiScikitlearn size={32} color="#F7931E" />, name: "Scikit-learn" },
-    { icon: <SiPandas size={32} color="#150458" />, name: "Pandas" },
-    { icon: <SiNumpy size={32} color="#013243" />, name: "NumPy" },
-    { icon: <SiPython size={24} color="#3776AB" />, name: "Matplotlib" },
-    { icon: <SiPython size={24} color="#3776AB" />, name: "Seaborn" }
+  "ML & LLM": [
+    { icon: <SiPytorch color="#EE4C2C" />, name: "PyTorch" },
+    { icon: <SiTensorflow color="#FF6F00" />, name: "TensorFlow" },
+    { icon: <SiHuggingface color="#FFD21E" />, name: "Hugging Face" },
+    { icon: <SiScikitlearn color="#F7931E" />, name: "Scikit-learn" },
+    { icon: <TbBrandOpenai color="#412991" />, name: "LangChain" },
+    { icon: <TbBrandOpenai color="#412991" />, name: "OpenAI API" }
   ],
-  "Cloud Platforms & MLOps": [
-    { icon: <FaAws size={32} color="#FF9900" />, name: "AWS" },
-    { icon: <SiGooglecloud size={32} color="#4285F4" />, name: "Google Cloud Platform" },
-    { icon: <SiDocker size={32} color="#2496ED" />, name: "Docker" },
-    { icon: <SiKubernetes size={32} color="#326CE5" />, name: "Kubernetes" },
-    { icon: <SiPython size={24} color="#3776AB" />, name: "MLflow" }
+  "Cloud & MLOps": [
+    { icon: <FaAws color="#FF9900" />, name: "AWS" },
+    { icon: <SiGooglecloud color="#4285F4" />, name: "Google Cloud" },
+    { icon: <FaMicrosoft color="#0078D4" />, name: "Azure ML" },
+    { icon: <SiDocker color="#2496ED" />, name: "Docker" },
+    { icon: <SiKubernetes color="#326CE5" />, name: "Kubernetes" },
+    { icon: <SiPython color="#3776AB" />, name: "MLflow" }
   ],
-  "Data Tools & Databases": [
-    { icon: <SiMysql size={32} color="#00758F" />, name: "MySQL" },
-    { icon: <SiMysql size={32} color="#336791" />, name: "PostgreSQL" },
-    { icon: <SiMongodb size={32} color="#47A248" />, name: "MongoDB" },
-    { icon: <SiApachespark size={32} color="#E25A1C" />, name: "Apache Spark" },
-    { icon: <SiApachespark size={24} color="#E25A1C" />, name: "Hadoop" }
-  ],
-  "Specialized AI Tools": [
-    { icon: <TbBrandOpenai size={32} color="#412991" />, name: "LangChain" },
-    { icon: <SiHuggingface size={32} color="#FFD21E" />, name: "Hugging Face" },
-    { icon: <TbBrandOpenai size={32} color="#412991" />, name: "OpenAI API" },
-    { icon: <SiPython size={24} color="#3776AB" />, name: "Weights & Biases" }
+  "Data & Tools": [
+    { icon: <SiPandas color="#150458" />, name: "Pandas" },
+    { icon: <SiNumpy color="#013243" />, name: "NumPy" },
+    { icon: <SiMysql color="#336791" />, name: "PostgreSQL" },
+    { icon: <SiMongodb color="#47A248" />, name: "MongoDB" },
+    { icon: <SiApachespark color="#E25A1C" />, name: "Apache Spark" },
+    { icon: <SiPython color="#3776AB" />, name: "Weights & Biases" }
   ]
 };
 
+const RESUME_PATH = `${import.meta.env.BASE_URL}resume/Jeffrey_Yuan_Resume.pdf`;
+
+const focusAreas = [
+  "RL & Post-Training",
+  "LLM Evaluation",
+  "Clinical Reasoning Agents",
+  "Health AI"
+];
+
 const projects = [
   {
+    id: 0,
+    featured: true,
+    title: "ClinicGym: Budget-Constrained Clinical Diagnosis for LLM Agents",
+    tagline: "A cost-aware, multi-turn environment where LLM agents gather evidence from real MIMIC-IV hospital charts and commit to a ranked diagnosis",
+    category: "RL Environments & Evals · Health AI",
+    technologies: ["Python", "MIMIC-IV", "DuckDB", "Pydantic", "LLM Agents", "LLM-as-Judge", "ICD-10"],
+    image: <MdHealthAndSafety size={48} className="text-rose-600" />,
+    problemStatement: "Most medical LLM benchmarks are static question answering: the model sees a curated vignette and names a disease. Real diagnosis is sequential. A clinician starts at presentation and has to decide which history to take, which tests to order, and when there is enough evidence to commit. We asked whether LLM agents can diagnose patients from real hospital charts when every piece of evidence has to be requested through budgeted, auditable tool calls, without leaking the answer.",
+    dataCollection: "Loaded MIMIC-IV and MIMIC-IV-Note into DuckDB and converted admissions into frozen episodes with hidden labels. From 33,185 usable admissions, strict ICD-10 disease and injury filtering left 12,036 scorable admissions, and a curated 50-episode benchmark was stratified across 11 diagnosis groups. Discharge notes were split into sections, with anything diagnosis-revealing blocked to prevent label leakage.",
+    methodology: "A deterministic environment (the Green Agent) owns the hidden episode, validates typed tool calls (history, note sections, radiology, microbiology, outpatient measurements, procedures, similar-case recall), returns source-grounded evidence, and enforces turn and cost budgets. The model-driven agent (the White Agent) emits structured JSON every turn with a case summary, a ranked differential, its reasoning, and exactly one next action. I've since extended this on my own into ClinicGym, a cost-aware RL environment over 9.2k admissions in which agents access labs, imaging, microbiology, and the ED course before submitting ranked ICD-10 codes.",
+    results: "Across six models (GPT-4o, GPT-4o-mini, Claude Sonnet, Gemma 3 27B, MedGemma 27B, Qwen3.5-27B), top-1 accuracy from a semantic LLM judge clustered in a narrow 67–73% band, with top-3 usually above 95%, and open 27B models were competitive with proprietary APIs. The agentic loop broadly matched a single-pass baseline that saw the full chart at once, while also producing an auditable evidence trail. Bigger budgets didn't reliably help: Gemma 3 dropped from 70% to 62% top-1 with a generous budget. Cross-episode memory lifted MedGemma from 66.7% to 80% but hurt Gemma 3 and Qwen.",
+    insights: "Accuracy alone hides most of what matters. Models with near-identical scores behaved very differently: GPT-4o-mini averaged 3.4 turns while GPT-4o used 7.5 for no accuracy gain. Structured-output reliability turned out to be as important as medical knowledge. MedGemma, despite medical fine-tuning, submitted a valid diagnosis in only 42% of agentic episodes but 100% of single-pass ones. More evidence isn't automatically better, since extra turns invite low-value tool calls and differential drift. The framework is most useful as an auditable evaluation instrument, and the natural next steps are training agents with RL inside the environment and having clinicians review the evidence trails.",
+    link: "https://github.com/juanyeffrey/ClinicGym"
+  },
+  {
     id: 1,
+    featured: true,
     title: "Error-Aware Process Supervision for Arithmetic GRPO",
     tagline: "Adaptive reward scheduling with error-aware process supervision for reinforcement learning in LLM reasoning",
-    category: "Reinforcement Learning",
+    category: "RL & Post-Training",
     technologies: ["Python", "PyTorch", "GRPO", "Transformers", "NLP"],
     image: <FaBrain size={48} className="text-indigo-600" />,
     problemStatement: "Standard reward signals in Group Relative Policy Optimization (GRPO) treat all errors identically, failing to distinguish between independent errors (incorrect arithmetic computation) and propagated errors (correct arithmetic applied to wrong inherited values from prior steps). This limits the quality of learning signals during process-level supervision of multi-step reasoning.",
@@ -88,6 +110,7 @@ const projects = [
   },
   {
     id: 3,
+    featured: true,
     title: "HardGNN: Hard Negative Sampling for Graph-Based Recommendation",
     tagline: "Enhancing sequential recommendation systems by integrating hard negative sampling into a Graph Neural Network architecture.",
     category: "Graph Neural Network Recommender Systems",
@@ -102,14 +125,15 @@ const projects = [
   },
   {
     id: 4,
+    featured: true,
     title: "LLM Bias Mitigation in Clinical Reasoning",
     tagline: "Assessing how age and gender affect LLM accuracy in clinical reasoning",
-    category: "Natural Language Processing",
-    technologies: ["Python", "Llama-3", "Transformers", "Data Analytics"],
+    category: "LLM Evaluation · Health AI",
+    technologies: ["Python", "Llama 3.1", "Hugging Face", "Prompt Engineering", "Statistical Testing"],
     image: <MdHealthAndSafety size={48} className="text-blue-600" />,
     problemStatement: "Large Language Models (LLMs) used in healthcare may carry biases related to gender, age, and race, potentially reinforcing harmful stereotypes and impacting patient care. These biases can shape future medical professionals' decision-making and affect patient outcomes.",
     dataCollection: "Accessed 10,179 medical exam questions, tagging them by age and gender. Organized test questions by patient gender (male/female) and age (toddler, child, adult, senior) to assess accuracy differences across demographics.",
-    methodology: "Utilized the Llama 3.1 language model via its publicly available API, maintaining consistent model configuration. Inputted all 10,179 test questions independently, recording answers and calculating accuracy for each subgroup. Varied prompts across four iterations to asses the effects of prompt engineering on LLM accuracy",
+    methodology: "Utilized the Llama 3.1 language model via its publicly available API, maintaining consistent model configuration. Inputted all 10,179 test questions independently, recording answers and calculating accuracy for each subgroup. Varied prompts across four iterations to assess the effects of prompt engineering on LLM accuracy",
     results: "Observed no significant differences in accuracy across the four prompts, but found a significant difference in accuracy for adults. No significant differences in accuracy were found between males and females. Accuracy was highest when the LLM was unprompted compared to being provided key phrases (e.g., 'unbiased', 'doctor'), which decreased accuracy to 48.96%. Toddler-related questions showed the highest accuracy across all prompts.",
     insights: "Demonstrated that prompting the LLM with terms like 'unbiased' or 'doctor' decreased accuracy, potentially due to 'model collapse'. The study highlighted the importance of continuous reassessment of LLM bias in model outputs. Future research should subdivide the adult age group for more granular analysis and investigate the impact of race on model accuracy.",
     link: "https://github.com/juanyeffrey/MDPlus_Datathon/tree/main"
@@ -133,7 +157,7 @@ const projects = [
     title: "Demographic Disparities in Diabetes Care Analytics",
     tagline: "Identified factors affecting diabetic patient outcomes to improve equitable care.",
     category: "Healthcare Analytics",
-    technologies: ["Python", "Statistical Analysis", "Exlporatory Data Analysis", "Data Visualization"],
+    technologies: ["Python", "Statistical Analysis", "Exploratory Data Analysis", "Data Visualization"],
     image: <FaChartLine size={48} className="text-purple-600" />,
     problemStatement: "Diabetes affects 37.3 million Americans with $412B annual healthcare costs, yet treatment outcomes vary significantly by demographics. Analysis aims to identify intervention opportunities that could improve outcomes for 2.8M patients annually.",
     dataCollection: "Utilized the CDC Diabetes Surveillance Dataset (2000-2022) for national diabetes incidence trends. Integrated the Diabetes 130 US Hospitals dataset (1999-2008), tracking clinical care statistics for admitted diabetic patients, including procedures, medications, and admission sources. Cleaned data by converting numerical columns, mapping state abbreviations, and handling null values in categorical columns.",
@@ -146,11 +170,40 @@ const projects = [
 
 const experiences = [
   {
+    company: "Applied Materials",
+    role: "Algorithm Developer",
+    duration: "July 2026 – Present",
+    location: "Santa Clara, CA",
+    description: "Building LLM systems that help engineers troubleshoot semiconductor manufacturing equipment, with a focus on rigorous evaluation, safety guardrails, and measurable impact in deployment.",
+    achievements: [
+      "Built the VLM-based ingestion pipeline for a GraphRAG troubleshooting assistant over technical documentation, piloted at 6 customer fabs, cutting escalation resolution time by 80% and projected to save $15M per year",
+      "Created a 36-question, expert-curated evaluation benchmark and automated testing procedure that scores LLM responses on guardrail compliance, safety, and whether they can be acted on, now used for vendor selection and release regression testing",
+      "Selected to serve on the Technical Review Board, where I helped redirect an organization-wide multi-agent recommendation effort: cutting costly agentic orchestration, removing immature subagents, and prioritizing capabilities by actual need"
+    ],
+    technologies: ["Python", "VLMs", "GraphRAG", "LLM Evaluation", "Guardrails", "Agentic AI"],
+    logo: `${import.meta.env.BASE_URL}images/applied-materials-logo.png`,
+    link: "https://www.appliedmaterials.com/"
+  },
+  {
+    company: "Reliable and Efficient AI Lab, Northwestern University",
+    role: "Graduate Research Assistant",
+    duration: "May 2025 – June 2026",
+    location: "Evanston, IL",
+    description: "Researched reinforcement learning for LLMs and multi-modal graph-based frameworks for clinical coding and drug discovery, with a focus on reliability and efficiency of learned reasoning.",
+    achievements: [
+      "Built a hierarchical reinforcement learning (HRL) agent on a fine-tuned DeepSeek-R1 backbone, combining a dual-policy architecture with a multi-component reward system (format, process, consistency, outcome) to optimize ICD-10 code generation and reasoning traces",
+      "Designed a multi-modal framework that fuses LLM embeddings of SMILES strings with Graph Neural Network representations of molecular graphs to rank novel compounds for prioritization in early-stage drug discovery"
+    ],
+    technologies: ["Python", "PyTorch", "LLMs", "Reinforcement Learning", "GNN", "Hugging Face"],
+    logo: `${import.meta.env.BASE_URL}images/NU-logo.png`,
+    link: "https://www.northwestern.edu/"
+  },
+  {
     company: "CME Group",
     role: "Year Round Data Science Intern",
-    duration: "June 2024 – Present",
+    duration: "June 2024 – June 2026",
     location: "Chicago, IL",
-    description: "Engineering end-to-end ML systems across CME's institutional product suite — spanning graph-based recommendation, deep learning time-series forecasting, and agentic data retrieval on Google Cloud.",
+    description: "Engineered end-to-end ML systems across CME's institutional product suite — spanning graph-based recommendation, deep learning time-series forecasting, and agentic data retrieval on Google Cloud.",
     achievements: [
       "Built a full life-cycle ML pipeline on Vertex AI for a self-supervised GNN recommendation system that forecasts institutional trading behavior from trading activity and digital engagement signals, directly driving $254K in revenue through strategic sales positioning",
       "Led the end-to-end MLOps deployment of a Product Market Qualified Leads (PMQL) prediction model on Vertex AI, including feature pipelines, model registry, monitoring, and integration with downstream sales workflows",
@@ -161,36 +214,6 @@ const experiences = [
     technologies: ["Python", "TensorFlow", "PyTorch", "GCP", "Vertex AI", "BigQuery", "Gemini", "GNN"],
     logo: `${import.meta.env.BASE_URL}images/cme-logo.png`,
     link: "https://www.cmegroup.com/"
-  },
-  {
-    company: "Reliable and Efficient AI Lab, Northwestern University",
-    role: "Graduate Research Assistant",
-    duration: "May 2025 – Present",
-    location: "Evanston, IL",
-    description: "Researching reinforcement learning on LLMs and multi-modal graph-based frameworks for clinical coding and drug discovery, with a focus on reliability and efficiency of learned reasoning.",
-    achievements: [
-      "Building a hierarchical reinforcement learning (HRL) agent on a fine-tuned Deepseek R1 backbone, combining a dual-policy architecture with a multi-component reward system (format, process, consistency, outcome) to optimize ICD-10 code generation and reasoning traces",
-      "Designing a multi-modal framework that fuses LLM embeddings of SMILES strings with Graph Neural Network representations of molecular graphs to rank novel compounds for prioritization in early-stage drug discovery"
-    ],
-    technologies: ["Python", "PyTorch", "LLMs", "Reinforcement Learning", "GNN", "Hugging Face"],
-    logo: `${import.meta.env.BASE_URL}images/NU-logo.png`,
-    link: "https://www.northwestern.edu/"
-  },
-  {
-    company: "Northwestern University",
-    role: "Teaching Assistant, STAT 303 Data Science",
-    duration: "Sept 2024 – Present",
-    location: "Evanston, IL",
-    description: "Teaching assistant for Northwestern's core data science sequence, supporting students in statistical programming, machine learning fundamentals, and end-to-end project work.",
-    achievements: [
-      "Mentored 80+ students across the Data Science with Python sequence in statistical programming, supervised learning, and model evaluation",
-      "Designed and graded programming assignments and exams covering regression, classification, regularization, tree-based methods, and data preprocessing workflows",
-      "Led weekly review sessions teaching hands-on pandas, scikit-learn, and matplotlib patterns for applied ML pipelines",
-      "Advised 5 student teams on capstone ML projects spanning real estate pricing, order fulfillment optimization, and exploratory data analysis"
-    ],
-    technologies: ["Python", "Jupyter", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
-    logo: `${import.meta.env.BASE_URL}images/NU-logo.png`,
-    link: "https://www.northwestern.edu/"
   },
   {
     company: "Royal Liverpool University Hospital",
@@ -215,7 +238,7 @@ const experiences = [
     location: "Boston, MA",
     description: "Developed predictive and clustering models on MIMIC-IV and clinical informatics datasets, translating clinical questions into rigorous ML pipelines in collaboration with MGH physicians.",
     achievements: [
-      "Fine-tuned 144 supervised learning models on the MIMIC-IV dataset using Azure ML, optimizing each via cross-validation and Bayesian hyperparameter search, with SHAP-based feature attribution for interpretable ER resource allocation",
+      "Trained 144 supervised learning models on the MIMIC-IV dataset using Azure ML, optimizing each via cross-validation and Bayesian hyperparameter search, with SHAP-based feature attribution for interpretable ER resource allocation",
       "Conducted a retrospective cohort study on Shock Index trajectories, identifying 5 latent patient phenotypes via unsupervised clustering with model selection guided by the Bayesian Information Criterion and validated using ANOVA and chi-squared tests",
       "Developed ensemble methods for healthcare prediction tasks on EHR data, collaborating directly with MGH physicians to translate clinical questions and workflow constraints into well-posed ML problems",
       "Led a team of undergraduates on a web-based usability analysis of Clinical Informatics fellowship program pages using the Screaming Frog web-scraping API, co-developing a structured data extraction template with MGH physicians",
@@ -224,6 +247,22 @@ const experiences = [
     technologies: ["Python", "Azure ML", "Scikit-learn", "SHAP", "Clustering", "Statistical Analysis"],
     logo: `${import.meta.env.BASE_URL}images/harvard-logo.png`,
     link: "https://significancelab.org/"
+  },
+  {
+    company: "Northwestern University",
+    role: "Teaching Assistant, Data Science & Machine Learning",
+    duration: "Sept 2024 – June 2026",
+    location: "Evanston, IL",
+    description: "Teaching assistant for Northwestern's Data Science with Python sequence, Advanced Machine Learning, and the Data Science capstone, supporting students in statistical programming, machine learning fundamentals, and end-to-end project work.",
+    achievements: [
+      "Mentored 80+ students across the Data Science with Python sequence in statistical programming, supervised learning, and model evaluation",
+      "Designed and graded programming assignments and exams covering regression, classification, regularization, tree-based methods, and data preprocessing workflows",
+      "Led weekly review sessions teaching hands-on pandas, scikit-learn, and matplotlib patterns for applied ML pipelines",
+      "Advised 5 student teams on capstone ML projects spanning real estate pricing, order fulfillment optimization, and exploratory data analysis"
+    ],
+    technologies: ["Python", "Jupyter", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+    logo: `${import.meta.env.BASE_URL}images/NU-logo.png`,
+    link: "https://www.northwestern.edu/"
   },
   {
     company: "Learngle",
@@ -248,11 +287,11 @@ const research = [
   {
     title: "Quality and usability evaluation of United States clinical informatics fellowship websites",
     authors: "You J.G., Yuan J., Gupta G., Mitragotri S., Shannon K., Hassan A., Goff A., He S., Kim E.",
-    venue: "Applied Clinical Informatics (In Press, Preprint)",
+    venue: "Applied Clinical Informatics",
     date: "2026",
     Description: "Evaluated the usability of 42 US-based clinical informatics fellowship program websites listed on the AMIA website using web-crawler based analysis tools across five dimensions: accessibility, marketing, content quality, technology, and general usability. Established baseline metrics to inform improvements in CI fellowship visibility among prospective applicants, with marketing scoring lowest (mean 5.75) and technology scoring highest (mean 8.44).",
     contributions: "Led the web scraping pipeline to collect usability data from all 42 CI fellowship program websites and performed the statistical analysis evaluating performance across the five dimensions.",
-    link: "#"
+    link: "https://pubmed.ncbi.nlm.nih.gov/42013895/"
   },
   {
     title: "Development and validation of a machine learning framework for improved resource allocation in the emergency department",
@@ -274,7 +313,7 @@ const research = [
   },
   {
     title: "The Emergency Leadership Dashboard: A Comprehensive System for Visualizing Operations across Educational, Administrative, and Research Sectors",
-    authors: "Al Salamah Tareq., El Ariss A.B., Kijpaisalratana N.,  Yuan J. Abuguyan F., He S.",
+    authors: "Al Salamah T., El Ariss A.B., Kijpaisalratana N.,  Yuan J., Abuguyan F., He S.",
     venue: "ConductScience Proceedings", 
     date: "2024",
     Description: "Created an interactive dashboard system for visualizing and analyzing operational data from emergency departments in Saudi Arabia. Integrated multiple data sources to provide real-time insights for hospital administrators.",
@@ -302,50 +341,72 @@ const research = [
 ];
 
 const education = {
-  degree: "Combined BS/MS in Statistics and Data Science",
-  major: "BS in Data Science and Biological Sciences",
+  degree: "MS in Statistics and Data Science",
+  major: "BS in Data Science and Computational and Systems Biology",
   university: "Northwestern University",
   location: "Evanston, IL",
   graduationDate: " June 2026",
-  gpa: "3.93/4.0",
+  gpa: "3.95/4.00",
   relevantCoursework: [
+    "STAT 461: Agentic AI",
+    "STAT 359: Large Language Models",
+    "STAT 362: Advanced Machine Learning for Data Science",
+    "STAT 461: Machine Learning on Graphs",
+    "COMP_SCI 496: Machine Learning and Sensing",
     "STAT 303-1,2,3: Data Science with Python",
     "STAT 304: Data Structures & Algorithms for Data Science",
     "STAT 305: Information Management for Data Science",
     "STAT 320-1,2: Statistical Theory & Methods",
     "STAT 350: Regression Analysis", 
     "STAT 353: Advanced Regression",
-    "STAT 359: Large Language Models",
-    "STAT 362: Advanced Machine Learning for Data Science",
     "STAT 390: Data Science Capstone",
-    "Stat 420-1,2,3: Advanced Statistical Theory & Methods",
-    "STAT 461: Machine Learning on Graphs",
-    "STAT 461: Agentic AI",
-    "COMP_SCI 496: Machine Learning and Sensing",
+    "STAT 420-1,2,3: Advanced Statistical Theory & Methods",
     "BIOL_SCI 323: Bioinformatics",
     "BIOL_SCI 337: Biostatistics",
     "BIOL_SCI 338: Modeling Biological Dynamics",
   ],
   honors: [
-    "CME Group Excellence Award (2025)",
-    "CME Trading Challenge Top 5% (2025)",
+    "Magna Cum Laude",
     "CME AI/ML Team Challenge Winner (2024)",
     "MD+ Datathon Runner Up (2024)",
+    "CME Group Excellence Award (2025)",
+    "AMSA Digital Health Innovation Festival Organizer",
     "Northwestern Conference Travel Grant Recipient (2023, 2024)",
     "Northwestern Undergraduate Research Grant Recipient (2023)",
     "Molecular Biosciences Undergraduate Research Grant Recipient (2022)",
+    "CME Trading Challenge Top 5% (2025)",
     "Dean's List (All Quarters)",
   ]
 };
+
+function CompanyLogo({ src, name }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    const initials = name.split(/[\s,]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+    return (
+      <div className="w-16 h-16 rounded-md shadow-sm bg-gray-100 flex items-center justify-center text-lg font-bold text-gray-600">
+        {initials}
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={name}
+      onError={() => setFailed(true)}
+      className="w-16 h-16 object-contain rounded-md shadow-sm"
+    />
+  );
+}
 
 export default function Portfolio() {
   const [currentPage, setCurrentPage] = useState('home');
 
   const renderNavigation = () => (
     <div className="sticky top-0 z-50 bg-white py-3 mb-4 shadow-sm rounded-xl">
-      <div className="flex justify-between items-center max-w-5xl mx-auto px-4">
+      <div className="flex flex-col sm:flex-row gap-3 justify-between items-center max-w-5xl mx-auto px-4">
         <div className="flex gap-4">
-          <a href={`${import.meta.env.BASE_URL}resume/Jeffrey_Yuan_Resume.pdf`} download title="Download Resume">
+          <a href={RESUME_PATH} download title="Download Resume">
             <FaFileDownload size={24} className="text-gray-600 hover:text-gray-900" />
           </a>
           <a href="mailto:mailjeffreyyuan@gmail.com" title="Email Me">
@@ -361,7 +422,7 @@ export default function Portfolio() {
             <SiGithub size={24} className="text-gray-700 hover:text-black" />
           </a>
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm sm:text-base">
           <button onClick={() => setCurrentPage('home')} className={`font-medium ${currentPage === 'home' ? 'text-blue-600' : 'text-gray-700 hover:text-blue-600'}`}>Home</button>
           <button onClick={() => setCurrentPage('experience')} className={`font-medium ${currentPage === 'experience' ? 'text-green-600' : 'text-gray-700 hover:text-green-600'}`}>Experience</button>
           <button onClick={() => setCurrentPage('projects')} className={`font-medium ${currentPage === 'projects' ? 'text-pink-600' : 'text-gray-700 hover:text-pink-600'}`}>Projects</button>
@@ -381,8 +442,21 @@ export default function Portfolio() {
           <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-gray-800 mb-4 lg:mb-6">
             Jeffrey Yuan
           </h1>
-          <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 mb-6 lg:mb-8">
-            ML Engineer | Data Scientist | Researcher | Solving Complex Problems with AI
+          <p className="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-700 mb-2">
+            AI/ML Researcher & Engineer
+          </p>
+          <p className="text-base sm:text-lg text-gray-500 max-w-xl mx-auto mb-5" style={{ textWrap: "balance" }}>
+            Teaching models to reason carefully, and making sure we can tell when they do
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 mb-4 max-w-2xl mx-auto">
+            {focusAreas.map((area) => (
+              <span key={area} className="px-3 py-1 rounded-full text-sm font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                {area}
+              </span>
+            ))}
+          </div>
+          <p className="text-sm sm:text-base text-gray-500">
+            Algorithm Developer at Applied Materials · Mountain View, CA
           </p>
         </div>
         
@@ -395,7 +469,7 @@ export default function Portfolio() {
           <img
             src={`${import.meta.env.BASE_URL}images/Jeffrey_Yuan_Casual.jpg`}
             alt="Jeffrey Yuan"
-            className="rounded-2xl shadow-lg w-full max-w-md object-cover"
+            className="rounded-2xl shadow-lg w-full max-w-2xl object-cover"
           />
         </motion.div>
       </div>
@@ -407,9 +481,9 @@ export default function Portfolio() {
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
             <div className="lg:col-span-2">
-              <p className="text-gray-700 mb-6 leading-relaxed font-medium"> I’m a BS/MS student at Northwestern University studying Data Science, Statistics, and Biological Sciences, with a foundation in both computational methods and human-centered domains. I’ve always been drawn to the idea of building machines that can reason, and lately that curiosity has pulled me toward large language models and the systems that train them, especially the problem of helping models learn to think more carefully and reliably. </p>
-              <p className="text-gray-700 mb-6 leading-relaxed font-medium"> Most of my experience sits at the intersection of machine learning and human-centered domains like healthcare and finance, from clinical AI research at Harvard Medical School to large-scale financial modeling at CME Group. What excites me most across all of it is the messy middle ground between careful research and building systems that hold up in the real world. I care deeply about AI safety, making sure that as these systems become more capable, they also become more trustworthy, robust, and aligned with the people they’re built for, and I try to bring that same sense of care to every problem I take on. </p>
-              <p className="text-gray-700 mb-6 leading-relaxed font-medium"> Outside of work, you’ll usually find me shooting hoops, biking along the lakefront, or picking up new songs on guitar. I think the best work tends to happen when people with different strengths figuring things out together, and I’m always looking to connect with others who share a passion for thoughtful, purpose-driven work. </p>
+              <p className="text-gray-700 mb-6 leading-relaxed font-medium"> I’m an Algorithm Developer at Applied Materials in the Bay Area, and I recently finished my BS/MS at Northwestern in Data Science, Statistics, and Computational Biology. I’ve always been drawn to the idea of building machines that can reason, and lately that curiosity has pulled me toward large language models and the systems that train them: reinforcement learning, process supervision, and the environments and evals that tell us whether a model is actually getting better. </p>
+              <p className="text-gray-700 mb-6 leading-relaxed font-medium"> Health is where I keep coming back. I started doing clinical AI research at Harvard Medical School as an undergrad, built pathology models with Royal Liverpool University Hospital, and most recently built ClinicGym, an environment where LLM agents have to gather evidence from real hospital charts before committing to a diagnosis. What excites me is the messy middle ground between careful research and systems that hold up in the real world, like the troubleshooting assistant I helped take into customer fabs at Applied Materials. I care a lot about AI safety, and in medicine that means models that are not just accurate but reliable, calibrated, and honest about what they don’t know. </p>
+              <p className="text-gray-700 mb-6 leading-relaxed font-medium"> Outside of work, you’ll usually find me playing basketball, biking around the Bay Area, or picking up new songs on guitar. I think the best work tends to happen when people with different strengths figure things out together, and I’m always looking to connect with others who share a passion for thoughtful, purpose-driven work. </p>
             </div>
 
             <div>
@@ -429,7 +503,11 @@ export default function Portfolio() {
                 </div>
                 <div className="p-4 bg-gray-50 rounded-lg">
                   <h4 className="font-semibold text-gray-800">2025</h4>
-                  <p className="text-sm text-gray-600">Began my graduate coursework in Data Science, joined the REAL Lab at Northwestern combing LLMs and GNNs for drug discovery</p>
+                  <p className="text-sm text-gray-600">Began my graduate coursework in Data Science, joined the REAL Lab at Northwestern combining LLMs and GNNs for drug discovery</p>
+                </div>
+                <div className="p-4 bg-gray-50 rounded-lg">
+                  <h4 className="font-semibold text-gray-800">2026</h4>
+                  <p className="text-sm text-gray-600">Finished my MS, moved to the Bay Area to join Applied Materials, and kept building ClinicGym to study how LLM agents reason through real clinical cases</p>
                 </div>
               </div>
             </div>
@@ -439,17 +517,15 @@ export default function Portfolio() {
             <h3 className="text-2xl font-bold mb-6 text-gray-700">Skills & Technologies</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
               {Object.entries(skills).map(([category, skillsList]) => (
-                <div key={category} className="p-4 bg-gray-50 rounded-lg">
+                <div key={category} className="p-4 lg:p-5 bg-gray-50 rounded-lg">
                   <h4 className="text-base lg:text-lg font-semibold text-gray-800 mb-3">{category}</h4>
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {skillsList.map((skill, i) => (
-                      <div key={i} className="flex items-center gap-2">
-                        {skill.icon && (
-                          <div className="flex-shrink-0 w-6 h-6 lg:w-8 lg:h-8 flex items-center justify-center">
-                            {React.cloneElement(skill.icon, { size: window.innerWidth < 1024 ? 20 : 32 })}
-                          </div>
-                        )}
-                        <span className="text-xs lg:text-sm text-gray-700">{skill.name}</span>
+                      <div key={i} className="flex items-center gap-3">
+                        <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                          {React.cloneElement(skill.icon, { size: 22 })}
+                        </div>
+                        <span className="text-sm text-gray-700">{skill.name}</span>
                       </div>
                     ))}
                   </div>
@@ -479,11 +555,7 @@ export default function Portfolio() {
                 <CardContent className="p-6">
                   <div className="flex items-start gap-6 mb-4">
                     <div className="flex-shrink-0">
-                      <img
-                        src={exp.logo}
-                        alt={exp.company}
-                        className="w-16 h-16 object-contain rounded-md shadow-sm"
-                      />
+                      <CompanyLogo src={exp.logo} name={exp.company} />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-2xl font-bold text-gray-800">{exp.role}</h3>
@@ -526,12 +598,19 @@ export default function Portfolio() {
     </div>
   );
 
+  const featuredOrder = [0, 1, 4, 3];
+  const moreOrder = [2, 6, 5];
+  const byId = (id) => projects.find((p) => p.id === id);
+  const featuredProjects = featuredOrder.map(byId).filter(Boolean);
+  const moreProjects = moreOrder.map(byId).filter(Boolean);
+
   const renderProjectsPage = () => (
     <div className={`${sectionGradients.projects} mb-6`}>
       <div className={innerContent}>
-        <h2 className="text-4xl font-extrabold mb-8 text-gray-800">Projects</h2>
+        <h2 className="text-4xl font-extrabold mb-2 text-gray-800">Research Projects</h2>
+        <p className="text-gray-600 mb-8">RL, evaluation, and LLM reasoning, mostly in health.</p>
         <div className="space-y-8">
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <motion.div
               key={project.id}
               whileHover={{ scale: 1.02 }}
@@ -576,7 +655,7 @@ export default function Portfolio() {
 
                     <div className="pt-4">
                       <Button asChild className="bg-gray-800 hover:bg-gray-900 text-white">
-                        <a href={project.link} target="_blank" rel="noopener noreferrer">
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
                           <SiGithub className="mr-2" /> View on GitHub
                         </a>
                       </Button>
@@ -587,11 +666,30 @@ export default function Portfolio() {
             </motion.div>
           ))}
         </div>
+
+        <h3 className="text-2xl font-bold mt-12 mb-4 text-gray-700">More Projects</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {moreProjects.map((project) => (
+            <Card key={project.id} className="bg-white border border-gray-200 hover:shadow-md transition-shadow duration-300">
+              <CardContent className="p-5 flex flex-col h-full">
+                <div className="mb-3">{React.cloneElement(project.image, { size: 32 })}</div>
+                <h4 className="text-lg font-bold text-gray-800 mb-1">{project.title}</h4>
+                <p className="text-sm text-gray-600 mb-3 flex-1">{project.tagline}</p>
+                <div className="flex flex-wrap gap-1 mb-4">
+                  {project.technologies.slice(0, 4).map((tech, i) => (
+                    <span key={i} className="px-2 py-0.5 bg-gray-100 text-gray-700 text-xs rounded">{tech}</span>
+                  ))}
+                </div>
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-medium text-gray-800 hover:text-black">
+                  <SiGithub className="mr-2" /> View on GitHub
+                </a>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
     </div>
   );
-
-
 
   const renderResearchPage = () => (
     <div className={`${sectionGradients.research} mb-6`}>
@@ -654,7 +752,7 @@ export default function Portfolio() {
                   <h4 className="text-xl font-bold text-gray-800">{education.degree}</h4>
                   <p className="text-lg text-gray-600">{education.major}</p>
                   <p className="text-gray-600 mb-4">{education.university} | {education.location}</p>
-                  <p className="text-gray-600 mb-4">Expected Graduation: {education.graduationDate}</p>
+                  <p className="text-gray-600 mb-4">Graduated: {education.graduationDate}</p>
                   <p className="text-gray-600 mb-4">GPA: {education.gpa}</p>
                   
                   <div className="mb-4">
@@ -730,19 +828,19 @@ export default function Portfolio() {
               <h4 className="text-lg font-semibold text-gray-700 mb-3">Quick Actions</h4>
               <div className="space-y-3">
                 <Button asChild className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                  <a href={`${import.meta.env.BASE_URL}resume/Jeffrey_Yuan_Resume_2025.pdf`} download>
+                  <a href={RESUME_PATH} download className="flex items-center justify-center">
                     <FaFileDownload className="mr-2" />
                     Download Resume
                   </a>
                 </Button>
                 <Button asChild className="w-full bg-teal-600 hover:bg-teal-700 text-white">
-                  <a href="https://www.linkedin.com/in/jeffrey-yuan-668255212/" target="_blank" rel="noopener noreferrer">
+                  <a href="https://www.linkedin.com/in/jeffrey-yuan-668255212/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
                     <SiLinkedin className="mr-2" />
                     Connect on LinkedIn
                   </a>
                 </Button>
                 <Button asChild className="w-full bg-gray-800 hover:bg-gray-900 text-white">
-                  <a href="https://github.com/juanyeffrey" target="_blank" rel="noopener noreferrer">
+                  <a href="https://github.com/juanyeffrey" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
                     <SiGithub className="mr-2" />
                     View GitHub
                   </a>
@@ -755,16 +853,20 @@ export default function Portfolio() {
             <h3 className="text-2xl font-bold text-gray-700 mb-4">Areas of Interest</h3>
             <div className="space-y-4">
               <div className="p-4 bg-indigo-50 rounded-lg">
-                <h4 className="font-semibold text-indigo-800 mb-2">LLM Research & Reasoning</h4>
-                <p className="text-sm text-indigo-700">Exploring how large language models learn to reason, and the training techniques that help them think more carefully and reliably.</p>
+                <h4 className="font-semibold text-indigo-800 mb-2">RL & Post-Training for Reasoning</h4>
+                <p className="text-sm text-indigo-700">Reward design, process supervision, and RL environments that help language models reason more carefully and reliably.</p>
+              </div>
+              <div className="p-4 bg-amber-50 rounded-lg">
+                <h4 className="font-semibold text-amber-800 mb-2">Evaluation That Holds Up</h4>
+                <p className="text-sm text-amber-700">Benchmarks and environments that measure what matters, stay informative as models improve, and show how a model got to its answer.</p>
               </div>
               <div className="p-4 bg-rose-50 rounded-lg">
                 <h4 className="font-semibold text-rose-800 mb-2">AI Safety & Alignment</h4>
                 <p className="text-sm text-rose-700">Building AI systems that stay robust, trustworthy, and aligned with human intent as they become more capable.</p>
               </div>
               <div className="p-4 bg-teal-50 rounded-lg">
-                <h4 className="font-semibold text-teal-800 mb-2">Healthcare AI & Clinical Informatics</h4>
-                <p className="text-sm text-teal-700">Applying machine learning to medical data and clinical workflows to support better, more equitable care.</p>
+                <h4 className="font-semibold text-teal-800 mb-2">Health AI & Clinical Reasoning</h4>
+                <p className="text-sm text-teal-700">Clinical agents, EHR and longitudinal patient data, and medical imaging, aimed at better and more equitable care for patients.</p>
               </div>
               <div className="p-4 bg-sky-50 rounded-lg">
                 <h4 className="font-semibold text-sky-800 mb-2">Financial ML & Graph Learning</h4>
@@ -794,7 +896,7 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="p-6 max-w-5xl mx-auto bg-gradient-to-br from-gray-50 via-white to-gray-100 min-h-screen">
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto bg-gradient-to-br from-gray-50 via-white to-gray-100 min-h-screen">
       {renderNavigation()}
       {renderCurrentPage()}
       
